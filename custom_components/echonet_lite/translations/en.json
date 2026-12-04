@@ -1371,6 +1371,14 @@
             }
         },
         "select": {
+            "class_0f30_epc_a3_00000b": {
+                "name": "Battery operation mode",
+                "state": {
+                    "storage": "Storage",
+                    "environment": "Environment",
+                    "economy": "Economy"
+                }
+            },
             "class_0002_epc_b0": {
                 "name": "Detection threshold level",
                 "state": {

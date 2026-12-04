@@ -12,6 +12,7 @@ from pyhems import (
     REGISTRY,
     DefinitionsRegistry,
     EntityDefinition,
+    EnumValue,
     PropertyRole,
     TemporalKind,
     get_collection_binding,
@@ -172,6 +173,44 @@ def build_catalog(
 
 CATALOG: Final[dict[int, tuple[CatalogEntry, ...]]] = build_catalog(REGISTRY)
 
+# Panasonic battery operation mode (manufacturer-specific EPC 0xA3).
+_PANASONIC_BATTERY_MODE = EntityDefinition(
+    id="class_0f30_epc_a3_00000b",
+    epc=0xA3,
+    name_en="Battery operation mode",
+    name_ja="蓄電池運転モード",
+    readable=True,
+    writable=True,
+    enum_values=(
+        EnumValue(
+            edt=0x00,
+            key="storage",
+            name_en="Storage",
+            name_ja="蓄電",
+        ),
+        EnumValue(
+            edt=0x01,
+            key="environment",
+            name_en="Environment",
+            name_ja="環境",
+        ),
+        EnumValue(
+            edt=0x02,
+            key="economy",
+            name_en="Economy",
+            name_ja="経済",
+        ),
+    ),
+    manufacturer_code=0x00000B,
+    role=PropertyRole.SETTING,
+)
+
+CATALOG[0x0F30] = CATALOG.get(0x0F30, ()) + (
+    CatalogEntry(
+        platform=Platform.SELECT,
+        entity_def=_PANASONIC_BATTERY_MODE,
+    ),
+)
 
 def _entry_epcs(entry: CatalogEntry) -> frozenset[int]:
     """Return the EPCs read by the entity of ``entry``."""

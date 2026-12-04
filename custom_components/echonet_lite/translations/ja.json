@@ -1169,6 +1169,14 @@
       }
     },
     "select": {
+      "class_0f30_epc_a3_00000b": {
+        "name": "蓄電池運転モード",
+        "state": {
+          "storage": "蓄電",
+          "environment": "環境",
+          "economy": "経済"
+        }
+      },
       "class_0002_epc_b0": {
         "name": "検知閾値レベル設定",
         "state": {
