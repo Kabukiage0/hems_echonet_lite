@@ -1,0 +1,19 @@
+get_properties:
+  name: Get properties
+  description: Read selected ECHONET Lite properties directly from a device.
+  fields:
+    entity_id:
+      name: Entity
+      description: An entity belonging to the target ECHONET Lite device.
+      required: true
+      selector:
+        entity:
+          filter:
+            - integration: echonet_lite
+    epcs:
+      name: EPCs
+      description: List of hexadecimal EPCs to read.
+      required: true
+      example: ["B0", "B2", "B4"]
+      selector:
+        object: {}

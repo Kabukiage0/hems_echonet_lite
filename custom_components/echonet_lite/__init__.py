@@ -26,6 +26,7 @@ from .runtime import (
     RuntimeHealth,
     RuntimeIssueMonitor,
 )
+from .services import async_setup_services
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -49,6 +50,10 @@ PLATFORMS: Final = [
     Platform.WATER_HEATER,
 ]
 
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Register integration actions."""
+    async_setup_services(hass)
+    return True
 
 async def async_migrate_entry(
     hass: HomeAssistant, entry: EchonetLiteConfigEntry
